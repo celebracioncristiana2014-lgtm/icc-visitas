@@ -13,7 +13,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%23104469'/%3E%3Ccircle cx='390' cy='122' r='44' fill='%23bf1522'/%3E%3Ctext x='256' y='305' font-family='Arial, sans-serif' font-weight='900' font-size='175' fill='white' text-anchor='middle'%3EICC%3C/text%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%23104469'/%3E%3Ccircle cx='390' cy='122' r='44' fill='%23bf1522'/%3E%3Ctext x='256' y='305' font-family='Arial, sans-serif' font-weight='900' font-size='175' fill='white' text-anchor='middle'%3EICC%3C/text%3E%3C/svg%3E" />
 
-  <link rel="manifest" href='data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22ICC%20Conecta%20-%20Seguimiento%22%2C%22short_name%22%3A%22ICC%20Visitas%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230f172a%22%2C%22theme_color%22%3A%22%23104469%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%25200%2520512%2520512%27%253E%253Crect%2520width%3D%27512%27%2520height%3D%27512%27%2520rx%3D%27110%27%2520fill%3D%27%2523104469%27%2F%253E%253Ccircle%2520cx%3D%27390%27%2520cy%3D%27122%27%2520r%3D%2744%27%2520fill%3D%27%2523bf1522%27%2F%253E%253Ctext%2520x%3D%27256%27%2520y%3D%27305%27%2520font-family%3D%27Arial%2C%2520sans-serif%27%2520font-weight%3D%27900%27%2520font-size%3D%27175%27%2520fill%3D%27white%27%2520text-anchor%3D%27middle%27%253EICC%253C%2Ftext%3D%27%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D' />
+  <link rel="manifest" href='data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22ICC%20Conecta%20-%20Seguimiento%22%2C%22short_name%22%3A%22ICC%20Visitas%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230f172a%22%2C%22theme_color%22%3A%22%23104469%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%25200%2520512%2520512%27%253E%253Crect%2520width%3D%27512%27%2520height%3D%27512%27%2520rx%3D%27110%27%2520fill%3D%27%2523104469%27%2F%253E%253Ccircle%2520cx%3D%27390%27%2520cy%3D%27122%27%2520r%3D%2744%27%2520fill%3D%27%2523bf1522%27%2F%253E%253Ctext%2520x%3D%27256%27%2520y%3D%27305%27%2520font-family%3D%27Arial%2C%2520sans-serif%27%2520font-weight%3D%27900%27%2520font-size%3D%27175%27%2520fill%3D%27white%27%2520text-anchor%3D%27middle%27%253EICC%253C%2Ftext%3D%27%253C%2Fsvg%3D%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D' />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -34,12 +34,13 @@
   </script>
   <style>
     body { font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
+    select { color-scheme: light dark; }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-neutral-950 dark:text-neutral-100 min-h-screen transition-colors duration-200 pb-24">
+<body class="bg-slate-50 text-slate-900 dark:bg-neutral-950 dark:text-neutral-100 min-h-screen pb-28">
 
-  <!-- HEADER SUPERIOR -->
-  <header class="sticky top-0 z-30 bg-white/90 dark:bg-neutral-900/90 backdrop-blur-md border-b border-slate-200 dark:border-neutral-800 px-4 py-3">
+  <!-- HEADER SUPERIOR (SIN BLUR PARA EVITAR DUPLICACIÓN EN ANDROID) -->
+  <header class="sticky top-0 z-30 bg-white dark:bg-neutral-900 border-b border-slate-200 dark:border-neutral-800 px-4 py-3 shadow-xs">
     <div class="max-w-4xl mx-auto flex items-center justify-between">
       <div class="flex items-center gap-2.5">
         <div class="w-9 h-9 rounded-xl bg-iccBlue text-white font-black flex items-center justify-center text-sm shadow-sm relative">
@@ -47,19 +48,19 @@
           <span class="w-2.5 h-2.5 rounded-full bg-iccRed absolute -top-0.5 -right-0.5 border-2 border-white dark:border-neutral-900"></span>
         </div>
         <div>
-          <h1 class="font-extrabold text-base leading-tight tracking-tight">ICC <span class="text-iccBlue dark:text-sky-400">Visitas</span> <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-neutral-800 text-slate-500">v1.2</span></h1>
+          <h1 class="font-extrabold text-base leading-tight tracking-tight">ICC <span class="text-iccBlue dark:text-sky-400">Visitas</span> <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">v1.3</span></h1>
           <p class="text-[11px] text-slate-500 dark:text-neutral-400 font-medium">Seguimiento y Grupos de Conexión</p>
         </div>
       </div>
 
       <div class="flex items-center gap-2">
-        <button type="button" id="btnInstallPWA" onclick="installPWA()" class="hidden px-2.5 py-1.5 rounded-lg bg-iccRed text-white text-xs font-bold shadow-sm hover:opacity-90 transition">
-          + Instalar App
+        <button type="button" id="btnInstallPWA" onclick="installPWA()" class="hidden px-2.5 py-1.5 rounded-lg bg-iccRed text-white text-xs font-bold shadow-sm">
+          + Instalar
         </button>
-        <button type="button" onclick="openSettingsModal()" title="Respaldo y Nube" class="p-2 rounded-xl bg-slate-100 dark:bg-neutral-800 text-slate-600 dark:text-neutral-300 hover:bg-slate-200 dark:hover:bg-neutral-700 transition">
+        <button type="button" onclick="openSettingsModal()" title="Respaldo y Nube" class="p-2 rounded-xl bg-slate-100 dark:bg-neutral-800 text-slate-600 dark:text-neutral-300">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
         </button>
-        <button type="button" onclick="toggleTheme()" title="Cambiar tema" class="p-2 rounded-xl bg-slate-100 dark:bg-neutral-800 text-slate-600 dark:text-neutral-300 hover:bg-slate-200 dark:hover:bg-neutral-700 transition">
+        <button type="button" onclick="toggleTheme()" title="Cambiar tema" class="p-2 rounded-xl bg-slate-100 dark:bg-neutral-800 text-slate-600 dark:text-neutral-300">
           <svg id="iconSun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
           <svg id="iconMoon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
         </button>
@@ -95,27 +96,143 @@
     <!-- ========================================== -->
     <section id="view-registro" class="view-section space-y-4">
       <div class="bg-white dark:bg-neutral-900 border border-slate-200 dark:border-neutral-800 rounded-3xl p-5 shadow-sm">
-        <div class="flex items-center justify-between mb-4">
-          <div>
-            <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-iccBlue/10 text-iccBlue dark:bg-sky-500/10 dark:text-sky-400 mb-1">Paso 1 • Bienvenida</span>
-            <h2 class="text-lg font-extrabold">Registrar Persona Visitante</h2>
-          </div>
+        <div class="mb-4">
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-iccBlue/10 text-iccBlue dark:bg-sky-500/10 dark:text-sky-400 mb-1">Paso 1 • Bienvenida</span>
+          <h2 class="text-lg font-extrabold">Registrar Persona Visitante</h2>
         </div>
 
-        <form id="formVisitante" onsubmit="guardarVisitante(event)" class="space-y-3.5">
+        <form id="formVisitante" onsubmit="guardarVisitante(event)" class="space-y-4">
           <div>
-            <label for="vNombre" class="block text-xs font-bold text-slate-600 dark:text-neutral-300 mb-1">Nombre y Apellido *</label>
-            <input type="text" id="vNombre" required placeholder="Ej: Juan Pérez" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-neutral-800 border border-slate-200 dark:border-neutral-700 text-sm focus:outline-none focus:border-iccBlue" />
+            <label for="vNombre" class="block text-xs font-bold text-slate-700 dark:text-neutral-300 mb-1">Nombre y Apellido *</label>
+            <input type="text" id="vNombre" required placeholder="Ej: Juan Pérez" class="w-full px-3.5 py-3 rounded-xl bg-slate-50 dark:bg-neutral-800 border border-slate-300 dark:border-neutral-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-iccBlue" />
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label for="vTelefono" class="block text-xs font-bold text-slate-600 dark:text-neutral-300 mb-1">Teléfono / WhatsApp</label>
-              <input type="tel" id="vTelefono" placeholder="Ej: +595 981 123456" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-neutral-800 border border-slate-200 dark:border-neutral-700 text-sm focus:outline-none focus:border-iccBlue" />
+              <label for="vTelefono" class="block text-xs font-bold text-slate-700 dark:text-neutral-300 mb-1">Teléfono / WhatsApp</label>
+              <input type="tel" id="vTelefono" placeholder="Ej: +595 981 123456" class="w-full px-3.5 py-3 rounded-xl bg-slate-50 dark:bg-neutral-800 border border-slate-300 dark:border-neutral-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-iccBlue" />
             </div>
             <div>
-              <label for="vEdad" class="block text-xs font-bold text-slate-600 dark:text-neutral-300 mb-1">Edad *</label>
-              <input type="number" id="vEdad" required min="1" max="110" placeholder="Ej: 28" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-neutral-800 border border-slate-200 dark:border-neutral-700 text-sm focus:outline-none focus:border-iccBlue" />
+              <label for="vEdad" class="block text-xs font-bold text-slate-700 dark:text-neutral-300 mb-1">Edad *</label>
+              <input type="number" id="vEdad" required min="1" max="110" placeholder="Ej: 28" class="w-full px-3.5 py-3 rounded-xl bg-slate-50 dark:bg-neutral-800 border border-slate-300 dark:border-neutral-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-iccBlue" />
+            </div>
+          </div>
+
+          <!-- ESTADO CIVIL CON BOTONES TÁCTILES (SIN SELECT NATIVO) -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 dark:text-neutral-300 mb-1.5">Estado Civil *</label>
+            <input type="hidden" id="vEstadoCivil" value="Soltero/a" />
+            <div id="estadoCivilButtons" class="flex flex-wrap gap-2">
+              <button type="button" onclick="selectEstadoCivil('Soltero/a')" data-ec="Soltero/a" class="ec-btn px-3 py-2 rounded-xl text-xs font-bold border bg-iccBlue text-white border-iccBlue">Soltero/a</button>
+              <button type="button" onclick="selectEstadoCivil('Casado/a')" data-ec="Casado/a" class="ec-btn px-3 py-2 rounded-xl text-xs font-bold border bg-slate-50 dark:bg-neutral-800 text-slate-700 dark:text-neutral-200 border-slate-300 dark:border-neutral-700">Casado/a</button>
+              <button type="button" onclick="selectEstadoCivil('En pareja')" data-ec="En pareja" class="ec-btn px-3 py-2 rounded-xl text-xs font-bold border bg-slate-50 dark:bg-neutral-800 text-slate-700 dark:text-neutral-200 border-slate-300 dark:border-neutral-700">En pareja</button>
+              <button type="button" onclick="selectEstadoCivil('Divorciado/a')" data-ec="Divorciado/a" class="ec-btn px-3 py-2 rounded-xl text-xs font-bold border bg-slate-50 dark:bg-neutral-800 text-slate-700 dark:text-neutral-200 border-slate-300 dark:border-neutral-700">Divorciado/a</button>
+              <button type="button" onclick="selectEstadoCivil('Viudo/a')" data-ec="Viudo/a" class="ec-btn px-3 py-2 rounded-xl text-xs font-bold border bg-slate-50 dark:bg-neutral-800 text-slate-700 dark:text-neutral-200 border-slate-300 dark:border-neutral-700">Viudo/a</button>
+            </div>
+          </div>
+
+          <div>
+            <label for="vBarrio" class="block text-xs font-bold text-slate-700 dark:text-neutral-300 mb-1">Barrio / Zona *</label>
+            <input type="text" id="vBarrio" required placeholder="Ej: Área 6 / San Antonio / Centro" class="w-full px-3.5 py-3 rounded-xl bg-slate-50 dark:bg-neutral-800 border border-slate-300 dark:border-neutral-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-iccBlue" />
+          </div>
+
+          <!-- DERIVAR AL PASTOR / RED CON TARJETAS TÁCTILES DIRECTAS -->
+          <div id="pastorPickerSection">
+            <label class="block text-xs font-bold text-slate-700 dark:text-neutral-300 mb-1.5">Derivar al Pastor / Red * <span class="font-normal text-slate-400">(Toca una opción)</span></label>
+            <input type="hidden" id="vPastor" value="" />
+            <div id="pastorCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <button type="button" onclick="selectPastorRegistro('alcides')" data-pastor="alcides" class="pastor-card-btn w-full text-left px-3.5 py-3 rounded-xl border-2 border-slate-200 dark:border-neutral-700 bg-slate-50 dark:bg-neutral-800 text-slate-800 dark:text-neutral-100 text-xs font-bold flex items-center justify-between transition">
+                <span>Pr. Alcides Romero y Mildred López</span>
+                <span class="pastor-check text-sm opacity-30">○</span>
+              </button>
+              <button type="button" onclick="selectPastorRegistro('julian')" data-pastor="julian" class="pastor-card-btn w-full text-left px-3.5 py-3 rounded-xl border-2 border-slate-200 dark:border-neutral-700 bg-slate-50 dark:bg-neutral-800 text-slate-800 dark:text-neutral-100 text-xs font-bold flex items-center justify-between transition">
+                <span>Julian Sanchez</span>
+                <span class="pastor-check text-sm opacity-30">○</span>
+              </button>
+              <button type="button" onclick="selectPastorRegistro('carlos')" data-pastor="carlos" class="pastor-card-btn w-full text-left px-3.5 py-3 rounded-xl border-2 border-slate-200 dark:border-neutral-700 bg-slate-50 dark:bg-neutral-800 text-slate-800 dark:text-neutral-100 text-xs font-bold flex items-center justify-between transition">
+                <span>Carlos Bazan</span>
+                <span class="pastor-check text-sm opacity-30">○</span>
+              </button>
+              <button type="button" onclick="selectPastorRegistro('marisa')" data-pastor="marisa" class="pastor-card-btn w-full text-left px-3.5 py-3 rounded-xl border-2 border-slate-200 dark:border-neutral-700 bg-slate-50 dark:bg-neutral-800 text-slate-800 dark:text-neutral-100 text-xs font-bold flex items-center justify-between transition">
+                <span>Marisa</span>
+                <span class="pastor-check text-sm opacity-30">○</span>
+              </button>
+              <button type="button" onclick="selectPastorRegistro('marlene')" data-pastor="marlene" class="pastor-card-btn w-full text-left px-3.5 py-3 rounded-xl border-2 border-slate-200 dark:border-neutral-700 bg-slate-50 dark:bg-neutral-800 text-slate-800 dark:text-neutral-100 text-xs font-bold flex items-center justify-between transition">
+                <span>Marlene Benitez</span>
+                <span class="pastor-check text-sm opacity-30">○</span>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label for="vObservaciones" class="block text-xs font-bold text-slate-700 dark:text-neutral-300 mb-1">Observaciones</label>
+            <textarea id="vObservaciones" rows="3" placeholder="Ej: Vino invitado por un amigo, tiene 2 hijos, pide oración por salud, prefiere reuniones los sábados..." class="w-full px-3.5 py-3 rounded-xl bg-slate-50 dark:bg-neutral-800 border border-slate-300 dark:border-neutral-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-iccBlue"></textarea>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 rounded-2xl bg-iccBlue hover:bg-iccBlue/90 text-white font-bold text-sm shadow-md flex items-center justify-center gap-2">
+            <span>Guardar Visitante</span>
+          </button>
+        </form>
+
+        <!-- Confirmación post-registro con envío rápido al Pastor -->
+        <div id="registroConfirmBox" class="hidden mt-4 p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800">
+          <p class="text-sm font-bold text-emerald-800 dark:text-emerald-300 mb-1">✅ Visitante registrado correctamente</p>
+          <p class="text-xs text-emerald-700 dark:text-emerald-400 mb-3">Puedes pasar esta ficha ahora mismo al Pastor por WhatsApp para que designe un líder de Grupo de Conexión:</p>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="btnEnviarPastorWA" class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm">
+              <span>📲 Pasar datos al Pastor por WhatsApp</span>
+            </button>
+            <button type="button" id="btnCopiarFichaWA" class="py-2.5 px-3 rounded-xl bg-white dark:bg-neutral-800 border border-emerald-300 dark:border-emerald-700 text-emerald-800 dark:text-emerald-300 text-xs font-bold">
+              📋 Copiar texto
+            </button>
+            <button type="button" onclick="switchTab('pastores')" class="w-full sm:w-auto py-2.5 px-3 rounded-xl bg-iccBlue text-white text-xs font-bold">
+              Asignar Líder ahora →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- VISTA 2: PASTORES (ASIGNACIÓN DE LÍDERES)  -->
+    <!-- ========================================== -->
+    <section id="view-pastores" class="view-section hidden space-y-4">
+      <div class="bg-white dark:bg-neutral-900 border border-slate-200 dark:border-neutral-800 rounded-3xl p-4 shadow-sm">
+        <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-iccRed/10 text-iccRed dark:text-red-400 mb-1">Paso 2 • Asignación Pastoral</span>
+        <h2 class="text-lg font-extrabold mb-3">Designar Líder de Grupo de Conexión</h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-500 dark:text-neutral-400 mb-1">Filtrar por Pastor / Red</label>
+            <select id="filterPastorAssign" onchange="renderPastoresView()" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-neutral-800 border border-slate-300 dark:border-neutral-700 text-slate-900 dark:text-white text-xs font-bold">
+              <option value="ALL">Todos los Pastores / Redes</option>
+              <option value="alcides">Pr. Alcides Romero y Mildred López</option>
+              <option value="julian">Julian Sanchez</option>
+              <option value="carlos">Carlos Bazan</option>
+              <option value="marisa">Marisa</option>
+              <option value="marlene">Marlene Benitez</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-500 dark:text-neutral-400 mb-1">Estado de Asignación</label>
+            <select id="filterStatusAssign" onchange="renderPastoresView()" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-neutral-800 border border-slate-300 dark:border-neutral-700 text-slate-900 dark:text-white text-xs font-bold">
+              <option value="PENDIENTE">Pendientes de asignar líder</option>
+              <option value="ASIGNADO">Ya tienen líder asignado</option>
+              <option value="ALL">Todos</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="listaPastores" class="space-y-3"></div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- VISTA 3: SEGUIMIENTO DE LÍDERES GC         -->
+    <!-- ========================================== -->
+    <section id="view-seguimiento" class="view-section hidden space-y-4">
+      <div class="bg-white dark:bg-neutra
+        -full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-neutral-800 border border-slate-200 dark:border-neutral-700 text-sm focus:outline-none focus:border-iccBlue" />
             </div>
           </div>
 
