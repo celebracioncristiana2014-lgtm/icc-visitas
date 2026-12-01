@@ -14,7 +14,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%23104469'/%3E%3Ccircle cx='390' cy='122' r='44' fill='%23bf1522'/%3E%3Ctext x='256' y='305' font-family='Arial, sans-serif' font-weight='900' font-size='175' fill='white' text-anchor='middle'%3EICC%3C/text%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%23104469'/%3E%3Ccircle cx='390' cy='122' r='44' fill='%23bf1522'/%3E%3Ctext x='256' y='305' font-family='Arial, sans-serif' font-weight='900' font-size='175' fill='white' text-anchor='middle'%3EICC%3C/text%3E%3C/svg%3E" />
 
-  <!-- Manifiesto PWA embebido (permite instalar sin archivos externos) -->
+  <!-- Manifiesto PWA embebido -->
   <link rel="manifest" href='data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22ICC%20Conecta%20-%20Seguimiento%22%2C%22short_name%22%3A%22ICC%20Visitas%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230f172a%22%2C%22theme_color%22%3A%22%23104469%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%25200%2520512%2520512%27%253E%253Crect%2520width%3D%27512%27%2520height%3D%27512%27%2520rx%3D%27110%27%2520fill%3D%27%2523104469%27%2F%253E%253Ccircle%2520cx%3D%27390%27%2520cy%3D%27122%27%2520r%3D%2744%27%2520fill%3D%27%2523bf1522%27%2F%253E%253Ctext%2520x%3D%27256%27%2520y%3D%27305%27%2520font-family%3D%27Arial%2C%2520sans-serif%27%2520font-weight%3D%27900%27%2520font-size%3D%27175%27%2520fill%3D%27white%27%2520text-anchor%3D%27middle%27%253EICC%253C%2Ftext%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D' />
 
   <!-- Tailwind CSS & Google Fonts -->
@@ -58,13 +58,13 @@
       </div>
 
       <div class="flex items-center gap-2">
-        <button id="btnInstallPWA" onclick="installPWA()" class="hidden px-2.5 py-1.5 rounded-lg bg-iccRed text-white text-xs font-bold shadow-sm hover:opacity-90 transition">
+        <button type="button" id="btnInstallPWA" onclick="installPWA()" class="hidden px-2.5 py-1.5 rounded-lg bg-iccRed text-white text-xs font-bold shadow-sm hover:opacity-90 transition">
           + Instalar App
         </button>
-        <button onclick="openSettingsModal()" title="Respaldo y Nube" class="p-2 rounded-xl bg-slate-100 dark:bg-neutral-800 text-slate-600 dark:text-neutral-300 hover:bg-slate-200 dark:hover:bg-neutral-700 transition">
+        <button type="button" onclick="openSettingsModal()" title="Respaldo y Nube" class="p-2 rounded-xl bg-slate-100 dark:bg-neutral-800 text-slate-600 dark:text-neutral-300 hover:bg-slate-200 dark:hover:bg-neutral-700 transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
         </button>
-        <button onclick="toggleTheme()" title="Cambiar tema" class="p-2 rounded-xl bg-slate-100 dark:bg-neutral-800 text-slate-600 dark:text-neutral-300 hover:bg-slate-200 dark:hover:bg-neutral-700 transition">
+        <button type="button" onclick="toggleTheme()" title="Cambiar tema" class="p-2 rounded-xl bg-slate-100 dark:bg-neutral-800 text-slate-600 dark:text-neutral-300 hover:bg-slate-200 dark:hover:bg-neutral-700 transition">
           <svg id="iconSun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
           <svg id="iconMoon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
         </button>
@@ -144,7 +144,6 @@
           <div>
             <label class="block text-xs font-bold text-slate-600 dark:text-neutral-300 mb-1">Derivar al Pastor / Red *</label>
             <select id="vPastor" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-neutral-800 border border-slate-200 dark:border-neutral-700 text-sm font-semibold focus:outline-none focus:border-iccBlue">
-              <!-- Se llena dinámicamente desde la estructura -->
             </select>
           </div>
 
@@ -163,10 +162,13 @@
           <p class="text-sm font-bold text-emerald-800 dark:text-emerald-300 mb-1">✅ Visitante registrado correctamente</p>
           <p class="text-xs text-emerald-700 dark:text-emerald-400 mb-3">Puedes pasar esta ficha ahora mismo al Pastor por WhatsApp para que designe un líder de Grupo de Conexión:</p>
           <div class="flex flex-wrap gap-2">
-            <button id="btnEnviarPastorWA" class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm">
+            <button type="button" id="btnEnviarPastorWA" class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm">
               <span>📲 Pasar datos al Pastor por WhatsApp</span>
             </button>
-            <button onclick="switchTab('pastores')" class="py-2.5 px-3 rounded-xl bg-white dark:bg-neutral-800 border border-emerald-300 dark:border-emerald-700 text-emerald-800 dark:text-emerald-300 text-xs font-bold">
+            <button type="button" id="btnCopiarFichaWA" class="py-2.5 px-3 rounded-xl bg-white dark:bg-neutral-800 border border-emerald-300 dark:border-emerald-700 text-emerald-800 dark:text-emerald-300 text-xs font-bold">
+              📋 Copiar texto
+            </button>
+            <button type="button" onclick="switchTab('pastores')" class="w-full sm:w-auto py-2.5 px-3 rounded-xl bg-iccBlue text-white text-xs font-bold">
               Asignar Líder ahora →
             </button>
           </div>
@@ -241,7 +243,7 @@
           <h2 class="text-lg font-extrabold">Estructura de Pastores y Líderes</h2>
           <p class="text-xs text-slate-500 dark:text-neutral-400">Directorio jerárquico de redes y estado de líderes</p>
         </div>
-        <button onclick="openAddLeaderModal()" class="px-3.5 py-2 rounded-xl bg-iccBlue text-white text-xs font-bold hover:opacity-90 transition">
+        <button type="button" onclick="openAddLeaderModal()" class="px-3.5 py-2 rounded-xl bg-iccBlue text-white text-xs font-bold hover:opacity-90 transition">
           + Agregar Líder
         </button>
       </div>
@@ -254,9 +256,9 @@
   <!-- NAVEGACIÓN INFERIOR (ESTILO APP MÓVIL) -->
   <nav class="fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-neutral-900/95 backdrop-blur-md border-t border-slate-200 dark:border-neutral-800 px-2 py-1.5">
     <div class="max-w-lg mx-auto grid grid-cols-4 gap-1">
-      <button onclick="switchTab('registro')" data-tab="registro" class="nav-btn flex flex-col items-center justify-center py-2 rounded-2xl text-iccBlue dark:text-sky-400 bg-iccBlue/10 dark:bg-sky-500/10 font-bold transition">
+      <button type="button" onclick="switchTab('registro')" data-tab="registro" class="nav-btn flex flex-col items-center justify-center py-2 rounded-2xl text-iccBlue dark:text-sky-400 bg-iccBlue/10 dark:bg-sky-500/10 font-bold transition">
         <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>
         <span class="text-[10px]">Registrar</span>
       </button>
-      <button onclick="switchTab('pastores')" data-tab="pastores" class="nav-btn flex flex-col items-center justify-center py-2 rounded-2xl text-slate-500 dark:text-neutral-400 font-semibold transition relative">
-        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 
+      <button type="button" onclick="switchTab('pastores')" data-tab="pastores" class="nav-btn flex flex-col items-center justify-center py-2 rounded-2xl text-slate-500 dark:text-neutral-400 font-semibold transition relative">
+        <svg class="w-5 h-5 mb-0.5"
